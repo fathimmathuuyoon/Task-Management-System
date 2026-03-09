@@ -1,0 +1,25 @@
+{% extends "user/user_base.html" %}
+{% block content %}
+
+<h2 class="text-center mb-4 ">Task Details</h2>
+
+<div class="card mx-auto " style="width: 30rem;">
+  <div class="card-body text-center text-dark bg-light" style="border-radius: 12px;">
+    <h3 class="card-title  text-dark">{{ task.title }}</h3>
+    <p class="card-text" style=" font-size:17px;">{{ task.description }}</p>
+
+    <h4>
+        {% if task.completed %}
+            <span class="text-primary">Completed</span>
+        {% else %}
+            <span class="text-danger">Pending</span>
+        {% endif %}
+    </h4>
+
+
+    <a href="{% url 'edit_task' task.id %}" class="btn btn-primary btn-md">Edit</a>
+
+  </div>
+</div>
+
+{% endblock %}
